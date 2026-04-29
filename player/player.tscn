@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://d4mmfsjite1gy"]
+
+[ext_resource type="Script" uid="uid://6tt8mobw32rn" path="res://player/player.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c8evqpkfl4aeb" path="res://sprites/soldier.png" id="2_rkbax"]
+[ext_resource type="AudioStream" uid="uid://c83bf7ady8ovt" path="res://sounds/disparoCañon.wav" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://ccr6l2rg0f2pu" path="res://sounds/reload.wav" id="4_yw30f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rkbax"]
+radius = 15.0
+
+[sub_resource type="Gradient" id="Gradient_yw30f"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qjkh3"]
+gradient = SubResource("Gradient_yw30f")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="player" type="CharacterBody2D" unique_id=1880972776 groups=["player"]]
+collision_mask = 12
+script = ExtResource("1")
+balas_mochila = 5
+
+[node name="sprite" type="Sprite2D" parent="." unique_id=1648582160]
+position = Vector2(5, -4)
+scale = Vector2(0.15, 0.2)
+texture = ExtResource("2_rkbax")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=818308974]
+position = Vector2(-1, 0)
+shape = SubResource("CircleShape2D_rkbax")
+
+[node name="BulletSpawnPoint" type="Marker2D" parent="." unique_id=808877116]
+position = Vector2(25, 6)
+
+[node name="ShootSound" type="AudioStreamPlayer2D" parent="." unique_id=562073321]
+stream = ExtResource("3_g1dw6")
+volume_db = 12.0
+
+[node name="ReloadSound" type="AudioStreamPlayer2D" parent="." unique_id=800616792]
+stream = ExtResource("4_yw30f")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1883918048]
+zoom = Vector2(1.5, 1.5)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1835909364]
+texture = SubResource("GradientTexture2D_qjkh3")
+texture_scale = 2.5

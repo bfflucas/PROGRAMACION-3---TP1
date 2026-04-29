@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://d2ymfps7v1bx4"]
+
+[ext_resource type="Script" uid="uid://b6c2hemlav5oh" path="res://obstacles/box.gd" id="1_0j836"]
+[ext_resource type="Texture2D" uid="uid://5a7fd1l4a057" path="res://sprites/ladrillo.png" id="2_3t806"]
+[ext_resource type="AudioStream" uid="uid://svlnmuvaf5sd" path="res://sounds/dragging.wav" id="3_3t806"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(23, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0j836"]
+size = Vector2(33.097687, 29.75)
+
+[node name="Box" type="CharacterBody2D" unique_id=853713961]
+collision_layer = 16
+collision_mask = 31
+script = ExtResource("1_0j836")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=460751732]
+light_mask = 0
+visibility_layer = 0
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1825734819]
+rotation = 1.5707964
+scale = Vector2(0.1, 0.15)
+texture = ExtResource("2_3t806")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1788190067]
+scale = Vector2(-0.97001374, 1)
+collision_mask = 31
+
+[node name="DetectionZone" type="Area2D" parent="." unique_id=1998047804]
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=2034036684]
+position = Vector2(0.283736, 0.125)
+scale = Vector2(0.82883525, 1)
+shape = SubResource("RectangleShape2D_0j836")
+
+[node name="DragSound" type="AudioStreamPlayer2D" parent="." unique_id=452373876]
+stream = ExtResource("3_3t806")
+volume_db = 24.0
+
+[connection signal="body_entered" from="DetectionZone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="DetectionZone" to="." method="_on_detection_zone_body_exited"]

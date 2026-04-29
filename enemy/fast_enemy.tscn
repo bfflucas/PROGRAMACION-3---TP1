@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c64pulobbgnb8"]
+
+[ext_resource type="PackedScene" uid="uid://dcrc1gtnjyb3c" path="res://enemy/enemy.tscn" id="1_lm74a"]
+[ext_resource type="Texture2D" uid="uid://dvs510msmnixu" path="res://sprites/saw_rest.png" id="2_7m0l4"]
+[ext_resource type="Texture2D" uid="uid://cya01df8mp646" path="res://sprites/saw_b.png" id="3_0282g"]
+[ext_resource type="Texture2D" uid="uid://80r5mkpmiaa" path="res://sprites/saw_a.png" id="4_l3oav"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7cf1o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7m0l4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0282g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_l3oav")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Enemy" unique_id=1191245077 instance=ExtResource("1_lm74a")]
+speed = 75.0
+damage = 2
+
+[node name="AnimatedSprite2D" parent="." index="2" unique_id=356743279]
+sprite_frames = SubResource("SpriteFrames_7cf1o")
+frame_progress = 0.17966154

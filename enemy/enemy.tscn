@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dcrc1gtnjyb3c"]
+
+[ext_resource type="Texture2D" uid="uid://dxhte7b3g0pyd" path="res://sprites/slime_block_walk_a.png" id="1_2mvqj"]
+[ext_resource type="Script" uid="uid://docqdpfq6v1j5" path="res://enemy/enemy.gd" id="1_ofsxj"]
+[ext_resource type="Texture2D" uid="uid://c4yk7ro0r2dtn" path="res://sprites/slime_block_rest.png" id="2_p200p"]
+[ext_resource type="Texture2D" uid="uid://b7xscoldupox" path="res://sprites/slime_block_walk_b.png" id="4_pmsee"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p200p"]
+size = Vector2(15.538193, 13.494045)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ofsxj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1wwld"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_p200p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_2mvqj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_pmsee")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_2mvqj")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1191245077 groups=["enemy"]]
+scale = Vector2(0.7, 0.69810724)
+collision_layer = 8
+collision_mask = 15
+script = ExtResource("1_ofsxj")
+speed = 60.0
+stop_distance = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=756983352]
+position = Vector2(0, 4.297334)
+scale = Vector2(2.7581806, 2.7599998)
+shape = SubResource("RectangleShape2D_p200p")
+
+[node name="DetectionZone" type="Area2D" parent="." unique_id=1200419236]
+scale = Vector2(0.6, 0.6)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=317381384]
+scale = Vector2(25, 24.872253)
+shape = SubResource("CircleShape2D_ofsxj")
+debug_color = Color(0, 0.6279258, 0.70196074, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=356743279]
+scale = Vector2(0.5428567, 0.5989153)
+sprite_frames = SubResource("SpriteFrames_1wwld")
+animation = &"walk"
+frame = 2
+frame_progress = 0.22464792
+
+[connection signal="body_entered" from="DetectionZone" to="." method="_on_detection_zone_body_entered"]
+[connection signal="body_exited" from="DetectionZone" to="." method="_on_detection_zone_body_exited"]

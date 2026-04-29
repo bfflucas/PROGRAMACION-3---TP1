@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://ixp1vhkovn58"]
+
+[node name="HUD" type="CanvasLayer" unique_id=415420963]
+
+[node name="VictoryLabel" type="Label" parent="." unique_id=230884485]
+visible = false
+offset_left = 300.0
+offset_top = 150.0
+offset_right = 600.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(0.036987305, 0.5917969, 0.045656204, 1)
+theme_override_colors/font_shadow_color = Color(0.13476563, 0.048431396, 0.048431396, 0)
+theme_override_colors/font_outline_color = Color(0.016288757, 0.13671875, 0.06897688, 1)
+theme_override_font_sizes/font_size = 80
+text = "GANASTE"
+
+[node name="LifeLabel" type="Label" parent="." unique_id=1496292755]
+offset_left = 412.0
+offset_top = 18.0
+offset_right = 452.0
+offset_bottom = 41.0
+theme_override_colors/font_color = Color(1, 0.050980393, 0.050980393, 1)
+theme_override_colors/font_shadow_color = Color(0.18431373, 0.003921569, 0.003921569, 0.9019608)
+theme_override_colors/font_outline_color = Color(2.1637435, 2.1637435, 0, 1)
+theme_override_font_sizes/font_size = 25
+metadata/_edit_use_anchors_ = true
+
+[node name="WeaponAmmoLabel" type="Label" parent="." unique_id=2076887639]
+offset_left = 88.0
+offset_top = 18.0
+offset_right = 128.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(0.03451538, 0.040983856, 0.7363281, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 0, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="BackpackAmmoLabel" type="Label" parent="." unique_id=735816070]
+offset_left = 226.0
+offset_top = 18.0
+offset_right = 266.0
+offset_bottom = 53.0
+theme_override_colors/font_color = Color(1, 0.07058824, 0.88235295, 1)
+theme_override_colors/font_outline_color = Color(0, 0.8745098, 0, 1)
+theme_override_font_sizes/font_size = 25
+
+[node name="ReloadMessageLabel" type="Label" parent="." unique_id=1140796175]
+visible = false
+offset_left = 392.0
+offset_top = 244.0
+offset_right = 583.0
+offset_bottom = 267.0
+text = "Presiona R para recargar"

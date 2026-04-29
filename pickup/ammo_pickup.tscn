@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://i7mx0k1fsakv"]
+
+[ext_resource type="Script" uid="uid://bosdsjjcuwhbn" path="res://pickup/ammo_pickup.gd" id="1_nvw2q"]
+[ext_resource type="Texture2D" uid="uid://cps8eqt6cup56" path="res://sprites/munition.png" id="2_srjqp"]
+[ext_resource type="AudioStream" uid="uid://bt6ax2v0jjy30" path="res://sounds/ammo.wav" id="3_ggo2c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bj7hk"]
+
+[node name="AmmoPickup" type="Area2D" unique_id=60048201]
+script = ExtResource("1_nvw2q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1067485306]
+shape = SubResource("RectangleShape2D_bj7hk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1920371141]
+position = Vector2(2.499999, 6.499999)
+scale = Vector2(0.145, 0.205)
+texture = ExtResource("2_srjqp")
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="." unique_id=1349702499]
+stream = ExtResource("3_ggo2c")
+volume_db = 24.0
